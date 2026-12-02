@@ -6,7 +6,6 @@ import {
   ServiceTiltedCards,
   SilkBackdrop,
   StarButton,
-  ImpactHoloMosaicBackdrop,
 } from "@/components/fx";
 import { FAQ } from "@/components/FAQ";
 import { Reveal } from "@/components/motion";
@@ -195,22 +194,17 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* 4 — Metrics Snapshot (Liquid Glass Cards with HoloMosaic Backdrop) */}
-      <section className="relative overflow-hidden bg-navy py-20 md:py-28 text-white">
-        {/* HoloMosaic interactive tile backdrop in AQRO brand colors */}
-        <ImpactHoloMosaicBackdrop className="opacity-90" />
-
-        {/* Ambient liquid glow orbs in background */}
-        <div aria-hidden className="pointer-events-none absolute -left-20 top-1/4 size-[420px] rounded-full bg-blue/20 blur-[120px]" />
-        <div aria-hidden className="pointer-events-none absolute -right-20 bottom-1/4 size-[420px] rounded-full bg-sky/25 blur-[130px]" />
+      {/* 4 — Metrics Snapshot (Liquid Glass Cards with Silk Backdrop) */}
+      <section className="grain relative overflow-hidden bg-navy py-20 md:py-28 text-white">
+        <SilkBackdrop />
 
         {/* Soft vignette overlay so cards and headings remain crisp */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-navy/70 via-transparent to-navy/80"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-navy/60 via-navy/25 to-navy/75"
         />
 
-        <Container className="relative">
+        <Container className="relative z-10">
           <SectionHead
             light
             eyebrow="Impact & Performance"
