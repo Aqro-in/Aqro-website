@@ -174,6 +174,7 @@ export default function AboutPage() {
                   <FounderCard
                     name={f?.name ?? "Founder name"}
                     role={f?.role ?? "Co-founder"}
+                    photo={f?.photo}
                     index={i}
                   />
                 </div>
@@ -184,9 +185,13 @@ export default function AboutPage() {
                   <p className="mt-2 font-display text-2xl font-semibold tracking-tight">
                     {f?.name ?? "Profile coming soon"}
                   </p>
-                  <p className="mt-2 text-[15px] leading-relaxed text-graphite/70">
-                    {f?.bio ?? "Founder profiles will be added here."}
-                  </p>
+                  {f?.bio ? (
+                    <p className="mt-2 text-[15px] leading-relaxed text-graphite/70">{f.bio}</p>
+                  ) : !f ? (
+                    <p className="mt-2 text-[15px] leading-relaxed text-graphite/70">
+                      Founder profiles will be added here.
+                    </p>
+                  ) : null}
                   <p className="mt-4 text-xs text-graphite/50">Move your cursor over the card to tilt it.</p>
                 </div>
               </Reveal>

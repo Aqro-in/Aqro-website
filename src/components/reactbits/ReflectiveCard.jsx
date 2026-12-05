@@ -552,6 +552,7 @@ const createRenderer = canvas => {
 const ReflectiveCard = ({
   name = 'Alexander Doe',
   role = 'Senior Developer',
+  photo,
   badge = 'Verified',
   status = 'Active',
   statusColor = '#22c55e',
@@ -1005,7 +1006,18 @@ const ReflectiveCard = ({
   return (
     <div ref={rootRef} className={`reflective-card ${className}`.trim()} style={{ ...cardStyle, ...style }}>
       <div ref={bodyRef} className="reflective-card__body">
-        <canvas ref={canvasRef} className="reflective-card__canvas" aria-hidden="true" />
+        {photo && (
+          <>
+            <img src={photo} alt={name ?? ''} className="reflective-card__photo" draggable={false} />
+            <div className="reflective-card__scrim" aria-hidden="true" />
+          </>
+        )}
+        <canvas
+          ref={canvasRef}
+          className="reflective-card__canvas"
+          style={photo ? { zIndex: 2, opacity: 0.35, mixBlendMode: 'screen', pointerEvents: 'none' } : undefined}
+          aria-hidden="true"
+        />
         <div className="reflective-card__content">
           {children ?? (
             <>

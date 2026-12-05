@@ -27,7 +27,20 @@ export type Founder = { name: string; role: string; photo: string; bio: string }
 export type TeamMember = { name: string; role: string; photo: string };
 
 /** Founders appear first on About, with a short bio. */
-export const founders: Founder[] = [];
+export const founders: Founder[] = [
+  {
+    name: "Sujith R",
+    role: "Co founder",
+    photo: "/team/sujith-r.jpg",
+    bio: "",
+  },
+  {
+    name: "Nambu Harisaran N",
+    role: "Co founder",
+    photo: "/team/nambu-harisaran-n.jpg",
+    bio: "",
+  },
+];
 
 /** The rest of the team, grouped. Rename or add groups freely. */
 export const teamGroups: { title: string; members: TeamMember[] }[] = [

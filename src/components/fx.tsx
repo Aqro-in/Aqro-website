@@ -359,11 +359,22 @@ export function PrismBackdrop() {
 /* ------------------------------------------------------- ReflectiveCard */
 
 /** Metal ID card for a founder. Placeholder copy until founders are added in content/data.ts. */
-export function FounderCard({ name, role, index }: { name: string; role: string; index: number }) {
+export function FounderCard({
+  name,
+  role,
+  photo,
+  index,
+}: {
+  name: string;
+  role: string;
+  photo?: string;
+  index: number;
+}) {
   return (
     <ReflectiveCard
       name={name}
       role={role}
+      photo={photo}
       badge="AQRO"
       status="Founder"
       statusColor={BRAND.red}
