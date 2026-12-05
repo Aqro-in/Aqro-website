@@ -67,34 +67,36 @@ export default function AboutPage() {
       {/* 2 — Editorial About AQRO story section */}
       <section className="relative overflow-hidden bg-paper py-20 md:py-28">
         <Container className="relative">
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-10">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-x-14 lg:gap-y-12">
             {/* Left column (row 1): Eyebrow & Main Headline */}
             <Reveal className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
               <Eyebrow>About AQRO</Eyebrow>
-              <h2 className={`mt-5 ${H2} text-graphite`}>
-                A <span className="text-blue">creative</span> beginning. An{" "}
-                <span className="text-red">ever-evolving</span> studio.
+              <h2 className="mt-5 font-display text-[clamp(2rem,3.4vw,3rem)] font-bold leading-[1.12] tracking-[-0.025em] text-[#242424]">
+                <span className="block">A creative beginning.</span>
+                <span className="mt-1 block">
+                  An <span className="whitespace-nowrap text-[#F21D2B]">ever-evolving</span> studio.
+                </span>
               </h2>
             </Reveal>
 
             {/* Right column (row 1): Story Paragraphs */}
-            <div className="max-w-xl space-y-5 lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:pt-2">
+            <div className="max-w-xl space-y-5 lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:pt-9">
               <Reveal delay={0.08}>
-                <p className="text-lg leading-relaxed text-graphite/90 sm:text-xl sm:leading-relaxed">
+                <p className="text-lg leading-[1.7] text-[#242424] sm:text-[1.1875rem] sm:leading-[1.7]">
                   Founded in 2025, AQRO began as a creative agency helping brands turn ideas into
                   impactful visual experiences.
                 </p>
               </Reveal>
 
               <Reveal delay={0.14}>
-                <p className="text-base leading-relaxed text-graphite/75 sm:text-lg sm:leading-relaxed">
+                <p className="text-base leading-[1.75] text-[#666666] sm:text-[1.0625rem] sm:leading-[1.75]">
                   As we grew, we embraced new technologies, explored AI-powered creativity and
                   expanded beyond traditional creative boundaries.
                 </p>
               </Reveal>
 
               <Reveal delay={0.2}>
-                <p className="text-base leading-relaxed text-graphite/75 sm:text-lg sm:leading-relaxed">
+                <p className="text-base leading-[1.75] text-[#666666] sm:text-[1.0625rem] sm:leading-[1.75]">
                   Today, we bring creativity and technology together to turn ambitious ideas into
                   reality.
                 </p>
@@ -104,11 +106,11 @@ export default function AboutPage() {
             {/* Left column (row 2 on desktop, below story on mobile): Philosophy & Closing */}
             <div className="max-w-md lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-center">
               <Reveal delay={0.24}>
-                <div className="border-l-2 border-blue pl-6 sm:pl-7">
-                  <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-blue">
+                <div className="border-l-2 border-[#F21D2B] pl-6 sm:pl-7">
+                  <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#666666]">
                     Our Philosophy
                   </h3>
-                  <p className="mt-3 font-display text-xl font-medium leading-snug tracking-tight text-graphite sm:text-2xl">
+                  <p className="mt-3 font-display text-xl font-medium leading-snug tracking-tight text-[#242424] sm:text-2xl">
                     Creativity has no boundaries. We stay curious, challenge conventions and keep
                     evolving to create what&apos;s next.
                   </p>
@@ -116,8 +118,8 @@ export default function AboutPage() {
               </Reveal>
 
               <Reveal delay={0.3}>
-                <p className="mt-8 font-display text-lg font-semibold tracking-tight text-graphite sm:text-xl">
-                  Always creating. <span className="text-red">Always evolving.</span>
+                <p className="mt-8 font-display text-lg font-semibold tracking-tight text-[#242424] sm:text-xl">
+                  Always creating. Always evolving.
                 </p>
               </Reveal>
             </div>
@@ -134,7 +136,7 @@ export default function AboutPage() {
                   alt="Monochrome South Indian temple architecture"
                   width={1024}
                   height={682}
-                  className="h-auto w-full select-none object-contain grayscale contrast-[1.06] opacity-[0.92] drop-shadow-[0_18px_36px_rgba(20,24,33,0.09)]"
+                  className="h-auto w-full select-none object-contain grayscale contrast-[1.06] opacity-[0.92]"
                   draggable={false}
                 />
               </div>
