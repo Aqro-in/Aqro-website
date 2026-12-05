@@ -64,61 +64,58 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      {/* 2 — Short About Aqro section explaining who we are and what we do */}
+      {/* 2 — Editorial About AQRO story section */}
       <section className="bg-paper py-20 md:py-28">
         <Container>
-          <Reveal>
-            <Eyebrow>About AQRO</Eyebrow>
-            <h2 className={`mt-5 max-w-4xl ${H2}`}>
-              One integrated team bridging <span className="text-blue">creative ambition</span> and{" "}
-              <span className="text-red">modern engineering</span>.
-            </h2>
-          </Reveal>
-          <div className="mt-10 grid gap-10 lg:grid-cols-12">
-            <Reveal className="lg:col-span-7">
-              <p className="text-lg leading-relaxed text-graphite/85">
-                AQRO was founded to eliminate the friction between creative agencies, video production
-                houses, and software developers. Rather than passing your vision down a disjointed chain
-                of third-party vendors, our multidisciplinary studio owns the entire creative and
-                technical pipeline from first concept to global rollout.
-              </p>
-              <p className="mt-6 text-base leading-relaxed text-graphite/75">
-                We partner with ambitious founders, established brands, and creative leaders across
-                four key disciplines: brand identity and campaigns, AI video and commercial production,
-                native mobile applications, and web development. We direct AI as a precision
-                instrument—guided by human taste, strategic rigor, and technical excellence.
-              </p>
+          <div className="mx-auto max-w-4xl">
+            <Reveal>
+              <Eyebrow>About AQRO</Eyebrow>
+              <h2 className={`mt-5 ${H2} text-graphite`}>
+                A <span className="text-blue">creative</span> beginning. An{" "}
+                <span className="text-red">ever-evolving</span> studio.
+              </h2>
             </Reveal>
-            <Reveal delay={0.1} className="lg:col-span-5">
-              <div className="rounded-3xl border border-graphite/10 bg-white p-8 shadow-sm">
-                <h3 className="font-display text-lg font-semibold tracking-tight text-graphite">
-                  Our Studio Pillars
-                </h3>
-                <ul className="mt-5 space-y-4 text-sm leading-relaxed text-graphite/75">
-                  <li className="flex items-start gap-3">
-                    <Mark className="mt-1 size-3 shrink-0" />
-                    <span>
-                      <strong className="text-graphite">End-to-End Ownership:</strong> Strategy,
-                      design, generative video, and code developed simultaneously.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <Mark className="mt-1 size-3 shrink-0" />
-                    <span>
-                      <strong className="text-graphite">Human Direction, AI Speed:</strong> Generative
-                      models calibrated and elevated by senior artists.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <Mark className="mt-1 size-3 shrink-0" />
-                    <span>
-                      <strong className="text-graphite">Engineering Rigor:</strong> Responsive
-                      layouts, smooth 60fps interactions, and scalable architectures.
-                    </span>
-                  </li>
-                </ul>
-              </div>
-            </Reveal>
+
+            <div className="mt-10 max-w-2xl space-y-6 md:mt-12 md:ml-12 lg:ml-20">
+              <Reveal delay={0.08}>
+                <p className="text-lg leading-relaxed text-graphite/90 sm:text-xl sm:leading-relaxed">
+                  Founded in 2025, AQRO began as a creative agency helping brands turn ideas into
+                  impactful visual experiences.
+                </p>
+              </Reveal>
+
+              <Reveal delay={0.14}>
+                <p className="text-base leading-relaxed text-graphite/75 sm:text-lg sm:leading-relaxed">
+                  As we grew, we embraced new technologies, explored AI-powered creativity and
+                  expanded beyond traditional creative boundaries.
+                </p>
+              </Reveal>
+
+              <Reveal delay={0.2}>
+                <p className="text-base leading-relaxed text-graphite/75 sm:text-lg sm:leading-relaxed">
+                  Today, we bring creativity and technology together to turn ambitious ideas into
+                  reality.
+                </p>
+              </Reveal>
+
+              <Reveal delay={0.26}>
+                <div className="mt-12 border-l-2 border-blue pl-6 sm:pl-8">
+                  <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-blue">
+                    Our Philosophy
+                  </h3>
+                  <p className="mt-3 font-display text-xl font-medium leading-snug tracking-tight text-graphite sm:text-2xl">
+                    Creativity has no boundaries. We stay curious, challenge conventions and keep
+                    evolving to create what&apos;s next.
+                  </p>
+                </div>
+              </Reveal>
+
+              <Reveal delay={0.32}>
+                <p className="pt-6 font-display text-lg font-semibold tracking-tight text-graphite sm:text-xl">
+                  Always creating. <span className="text-red">Always evolving.</span>
+                </p>
+              </Reveal>
+            </div>
           </div>
         </Container>
       </section>
