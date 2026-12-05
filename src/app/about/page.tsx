@@ -65,10 +65,11 @@ export default function AboutPage() {
       </section>
 
       {/* 2 — Editorial About AQRO story section */}
-      <section className="bg-paper py-20 md:py-28">
-        <Container>
-          <div className="mx-auto max-w-4xl">
-            <Reveal>
+      <section className="relative overflow-hidden bg-paper py-20 md:py-28">
+        <Container className="relative">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-10">
+            {/* Left column (row 1): Eyebrow & Main Headline */}
+            <Reveal className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
               <Eyebrow>About AQRO</Eyebrow>
               <h2 className={`mt-5 ${H2} text-graphite`}>
                 A <span className="text-blue">creative</span> beginning. An{" "}
@@ -76,7 +77,8 @@ export default function AboutPage() {
               </h2>
             </Reveal>
 
-            <div className="mt-10 max-w-2xl space-y-6 md:mt-12 md:ml-12 lg:ml-20">
+            {/* Right column (row 1): Story Paragraphs */}
+            <div className="max-w-xl space-y-5 lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:pt-2">
               <Reveal delay={0.08}>
                 <p className="text-lg leading-relaxed text-graphite/90 sm:text-xl sm:leading-relaxed">
                   Founded in 2025, AQRO began as a creative agency helping brands turn ideas into
@@ -97,9 +99,12 @@ export default function AboutPage() {
                   reality.
                 </p>
               </Reveal>
+            </div>
 
-              <Reveal delay={0.26}>
-                <div className="mt-12 border-l-2 border-blue pl-6 sm:pl-8">
+            {/* Left column (row 2 on desktop, below story on mobile): Philosophy & Closing */}
+            <div className="max-w-md lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-center">
+              <Reveal delay={0.24}>
+                <div className="border-l-2 border-blue pl-6 sm:pl-7">
                   <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-blue">
                     Our Philosophy
                   </h3>
@@ -110,12 +115,30 @@ export default function AboutPage() {
                 </div>
               </Reveal>
 
-              <Reveal delay={0.32}>
-                <p className="pt-6 font-display text-lg font-semibold tracking-tight text-graphite sm:text-xl">
+              <Reveal delay={0.3}>
+                <p className="mt-8 font-display text-lg font-semibold tracking-tight text-graphite sm:text-xl">
                   Always creating. <span className="text-red">Always evolving.</span>
                 </p>
               </Reveal>
             </div>
+
+            {/* Right column (row 2 on desktop, bottom on mobile): Temple Architecture Visual */}
+            <Reveal
+              delay={0.18}
+              className="relative -mb-20 mt-4 md:-mb-28 lg:col-span-7 lg:col-start-6 lg:row-start-2 lg:-mt-6"
+            >
+              <div className="relative mx-auto w-full max-w-xl md:max-w-2xl lg:mx-0 lg:w-[116%] lg:max-w-none">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/about/temple-gopuram.png"
+                  alt="Monochrome South Indian temple architecture"
+                  width={1024}
+                  height={682}
+                  className="h-auto w-full select-none object-contain grayscale contrast-[1.06] opacity-[0.92] drop-shadow-[0_18px_36px_rgba(20,24,33,0.09)]"
+                  draggable={false}
+                />
+              </div>
+            </Reveal>
           </div>
         </Container>
       </section>
