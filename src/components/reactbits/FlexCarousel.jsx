@@ -485,18 +485,28 @@ const FlexCarousel = ({
         const video = document.createElement('video');
         video.crossOrigin = 'anonymous';
         video.muted = true;
+        video.defaultMuted = true;
         video.loop = true;
         video.playsInline = true;
         video.autoplay = true;
         video.preload = 'auto';
+        video.setAttribute('muted', '');
+        video.setAttribute('playsinline', '');
+        video.setAttribute('webkit-playsinline', '');
+        video.setAttribute('aria-hidden', 'true');
+        video.style.cssText = 'position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px;top:0;';
+        container.appendChild(video);
         const onReady = () => {
-          if (!alive || !slots.includes(slot) || slot.loaded) return;
-          slot.image = [video.videoWidth || 9, video.videoHeight || 16];
-          slot.aspect = slot.image[0] / slot.image[1];
-          slot.video = video;
+          if (!alive || !slots.includes(slot)) return;
+          if (!slot.loaded) {
+            slot.image = [video.videoWidth || 9, video.videoHeight || 16];
+            slot.aspect = slot.image[0] / slot.image[1];
+            slot.video = video;
+            slot.loaded = true;
+          }
           texture.image = video;
+          texture.needsUpdate = true;
           texture.update();
-          slot.loaded = true;
           dirty = true;
           video.play().catch(() => {});
           start();
@@ -512,6 +522,7 @@ const FlexCarousel = ({
         video.addEventListener('error', onError);
         video.src = item.src;
         video.load();
+        video.play().catch(() => {});
         slot.dispose = () => {
           video.removeEventListener('loadeddata', onReady);
           video.removeEventListener('canplay', onReady);
@@ -519,6 +530,7 @@ const FlexCarousel = ({
           video.pause();
           video.removeAttribute('src');
           video.load();
+          if (video.parentNode) video.parentNode.removeChild(video);
           gl.deleteTexture(texture.texture);
         };
         return slot;
@@ -851,12 +863,11 @@ const FlexCarousel = ({
         introState.done &&
         focus.target === 0 &&
         focus.t < 0.01 &&
-        !pointer.over &&
         !pointer.down &&
-        !hasFocus &&
+        !pointer.dragging &&
         mode === 'spring' &&
         Math.abs(goal - pos) < 1 &&
-        now - interactedAt > 3000 &&
+        now - interactedAt > 1800 &&
         now - autoplayAt > s.interval * 1000
       ) {
         autoplayAt = now;
@@ -934,6 +945,7 @@ const FlexCarousel = ({
         if (slot.video && slot.video.readyState >= 2) {
           if (slot.video.paused) slot.video.play().catch(() => {});
           slot.texture.image = slot.video;
+          slot.texture.needsUpdate = true;
           slot.texture.update();
           animating = true;
         }
