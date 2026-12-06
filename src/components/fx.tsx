@@ -1091,8 +1091,10 @@ export function AiVideoShowreel({ items }: { items: AiVideoReelItem[] }) {
       gap={14}
       radius={14}
       squeeze={0.2}
+      autoplay
+      interval={2.5}
       focusOnClick
-      captions
+      captions={false}
     />
   );
 }

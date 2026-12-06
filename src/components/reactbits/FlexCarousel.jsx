@@ -461,24 +461,68 @@ const FlexCarousel = ({
     let instances = [];
 
     const loadSlot = (item, index) => {
+      const isVideo = /\.(mp4|webm|mov|m4v)(\?|$)/i.test(item.src);
       const texture = new Texture(gl, {
-        generateMipmaps: true,
-        minFilter: gl.LINEAR_MIPMAP_LINEAR,
+        generateMipmaps: !isVideo,
+        minFilter: isVideo ? gl.LINEAR : gl.LINEAR_MIPMAP_LINEAR,
         magFilter: gl.LINEAR,
-        anisotropy
+        anisotropy: isVideo ? 0 : anisotropy
       });
       const slot = {
         item,
         index,
         texture,
-        aspect: 0.8,
+        video: null,
+        aspect: 0.5625,
         loaded: false,
         failed: false,
         ready: 0,
-        color: [0.5, 0.5, 0.5],
+        color: [0.16, 0.16, 0.18],
         image: [1, 1],
         dispose: () => {}
       };
+      if (isVideo) {
+        const video = document.createElement('video');
+        video.crossOrigin = 'anonymous';
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.autoplay = true;
+        video.preload = 'auto';
+        const onReady = () => {
+          if (!alive || !slots.includes(slot) || slot.loaded) return;
+          slot.image = [video.videoWidth || 9, video.videoHeight || 16];
+          slot.aspect = slot.image[0] / slot.image[1];
+          slot.video = video;
+          texture.image = video;
+          texture.update();
+          slot.loaded = true;
+          dirty = true;
+          video.play().catch(() => {});
+          start();
+        };
+        const onError = () => {
+          if (!alive) return;
+          slot.failed = true;
+          dirty = true;
+          start();
+        };
+        video.addEventListener('loadeddata', onReady);
+        video.addEventListener('canplay', onReady);
+        video.addEventListener('error', onError);
+        video.src = item.src;
+        video.load();
+        slot.dispose = () => {
+          video.removeEventListener('loadeddata', onReady);
+          video.removeEventListener('canplay', onReady);
+          video.removeEventListener('error', onError);
+          video.pause();
+          video.removeAttribute('src');
+          video.load();
+          gl.deleteTexture(texture.texture);
+        };
+        return slot;
+      }
       const image = new Image();
       image.crossOrigin = 'anonymous';
       image.decoding = 'async';
@@ -885,6 +929,12 @@ const FlexCarousel = ({
         const slot = slots[i];
         if (slot.loaded && slot.ready < 1) {
           slot.ready = Math.min(1, slot.ready + dt / 0.45);
+          animating = true;
+        }
+        if (slot.video && slot.video.readyState >= 2) {
+          if (slot.video.paused) slot.video.play().catch(() => {});
+          slot.texture.image = slot.video;
+          slot.texture.update();
           animating = true;
         }
       }
