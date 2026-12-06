@@ -1084,13 +1084,16 @@ export function AiVideoShowreel({ items }: { items: AiVideoReelItem[] }) {
   return (
     <FlexCarousel
       items={items}
-      preset="liquid"
+      preset="ribbon"
       intro="rise"
       fit="9:16"
-      cardHeight={0.6}
-      gap={14}
+      cardHeight={0.68}
+      gap={16}
       radius={14}
-      squeeze={0.2}
+      tilt={0}
+      bend={0}
+      dispersion={0}
+      squeeze={0.12}
       autoplay
       interval={2.5}
       focusOnClick
