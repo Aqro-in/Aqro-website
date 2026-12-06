@@ -868,25 +868,11 @@ export function AppMockup() {
           {/* Power button (Right) */}
           <div className="absolute -right-[5px] top-[168px] h-16 w-[3px] rounded-r-sm bg-[#3A3F45]" />
 
-          {/* Dynamic Island Pill with Camera & Sensor */}
-          <div className="absolute left-1/2 top-[18px] z-30 flex h-[28px] w-[100px] -translate-x-1/2 items-center justify-between rounded-full bg-black px-2.5 shadow-[0_2px_8px_rgba(0,0,0,0.8)] ring-1 ring-white/10">
-            {/* Front Camera Lens with subtle reflection */}
-            <div className="size-3 rounded-full bg-[#0a0a0f] p-[2px] ring-1 ring-blue/20">
-              <div className="size-full rounded-full bg-[#040814] relative">
-                <div className="absolute top-[1px] right-[1px] size-1 rounded-full bg-blue/40 blur-[0.5px]" />
-              </div>
-            </div>
-            {/* TrueDepth / FaceID Sensor */}
-            <div className="size-2.5 rounded-full bg-[#06080c] ring-1 ring-white/5" />
-          </div>
-
           {/* OLED Glass Screen */}
           <div
             className="relative aspect-[9/19.5] w-full overflow-hidden rounded-[42px] bg-[#121316] shadow-inner"
             style={{ minHeight: "560px" }}
           >
-            {/* Speaker Ear-piece slit */}
-            <div className="absolute top-1.5 left-1/2 -translate-x-1/2 z-30 h-[3px] w-12 rounded-full bg-[#222]" />
 
             {/* Screen Glass Reflection Sheen */}
             <div 

@@ -89,7 +89,7 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
               <PremiereTicket />
             </Reveal>
           )}
-          {!backdrop && !ticket && (
+          {!backdrop && !ticket && !appDev && (
             <Reveal delay={0.2} className="group lg:col-span-5">
               <div className={`relative mx-auto grid aspect-square w-[min(80vw,420px)] place-items-center rounded-[2.5rem] ${t.disc}`}>
                 <Glyph slug={slug} tone={t.light ? "silver" : "blue"} className="w-[88%]" />
