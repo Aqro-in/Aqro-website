@@ -494,14 +494,14 @@ const FlexCarousel = ({
         video.setAttribute('playsinline', '');
         video.setAttribute('webkit-playsinline', '');
         video.setAttribute('aria-hidden', 'true');
-        video.style.cssText = 'position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px;top:0;';
+        video.style.cssText = 'position:absolute;left:0;top:0;width:2px;height:2px;opacity:0.001;pointer-events:none;z-index:-1;';
         container.appendChild(video);
+        slot.video = video;
         const onReady = () => {
           if (!alive || !slots.includes(slot)) return;
           if (!slot.loaded) {
             slot.image = [video.videoWidth || 9, video.videoHeight || 16];
             slot.aspect = slot.image[0] / slot.image[1];
-            slot.video = video;
             slot.loaded = true;
           }
           texture.image = video;
@@ -943,6 +943,11 @@ const FlexCarousel = ({
           animating = true;
         }
         if (slot.video && slot.video.readyState >= 2) {
+          if (!slot.loaded) {
+            slot.image = [slot.video.videoWidth || 9, slot.video.videoHeight || 16];
+            slot.aspect = slot.image[0] / slot.image[1];
+            slot.loaded = true;
+          }
           if (slot.video.paused) slot.video.play().catch(() => {});
           slot.texture.image = slot.video;
           slot.texture.needsUpdate = true;
