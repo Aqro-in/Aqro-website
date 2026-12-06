@@ -5,49 +5,58 @@ import { Glyph } from "./Glyph";
 import { Reveal } from "./motion";
 import { Portfolio } from "./Portfolio";
 import { Button, Container, Eyebrow, H1, H2, Mark, TextLink } from "./ui";
-import { AppHoloMosaicBackdrop, AppMockup, CreativeCarousel, CreativeWall, PremiereTicket, SilkBackdrop, StarButton, WebFlexBackdrop } from "./fx";
-import { TiltedGridHero } from "@/components/ui/tilted-grid-hero";
+import { AiVideoShowreel, AppHoloMosaicBackdrop, AppMockup, CreativeCarousel, CreativeWall, PremiereTicket, SilkBackdrop, StarButton, WebFlexBackdrop } from "./fx";
 
 const AI_VIDEO_IMAGES = [
   {
     src: "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/stock-images/767d99bb371a54d0d36751e8cecae43c.jpg",
     alt: "Diver silhouetted inside a sunset seascape shaped like a profile",
+    title: "Horizon Profile",
   },
   {
     src: "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/gradients/hero_gradient/hero-gradients-01.png",
     alt: "Soft multi-tone gradient wash",
+    title: "Chromatic Wash",
   },
   {
     src: "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/stock-images/821d815affa6496c39cbdeeec7a84603.jpg",
     alt: "Double-exposure portrait blended with a city skyline at dusk",
+    title: "Dusk Skyline",
   },
   {
     src: "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/gradients/moon/moon-grade-03.png",
     alt: "Moon-toned gradient",
+    title: "Moon Grade",
   },
   {
     src: "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/stock-images/937438c560ada1c83317f2c11b3454b0.jpg",
     alt: "Motion-blurred side-profile portrait against a deep orange backdrop",
+    title: "Motion Silhouette",
   },
   {
     src: "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/gradients/shade_shiters/shade-shifters-05.png",
     alt: "Shifting shade gradient",
+    title: "Shade Shifter",
   },
   {
     src: "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/stock-images/98f89cb9994f5c382ab964062c4039db.jpg",
     alt: "Figure holding a racket that dissolves into a swirling colourful cloud",
+    title: "Cloud Dissolve",
   },
   {
     src: "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/gradients/shade_shiters/shade-shifters-09.png",
     alt: "Shifting shade gradient",
+    title: "Prism Flow",
   },
   {
     src: "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/stock-images/ddcbee38be8b7274e19e132d7ab35b53.jpg",
     alt: "Hand gesture with a colourful cutout of a bird flying through the fingers",
+    title: "Flight Frame",
   },
   {
     src: "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/gradients/moon/moon-grade-06.png",
     alt: "Moon-toned gradient",
+    title: "Lunar Tone",
   },
 ];
 
@@ -145,28 +154,20 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
         </Container>
       </section>
 
-      {/* AI Video Production: React Bits Tilted Grid Hero directly below the hero */}
+      {/* AI Video Production: React Bits FlexCarousel 9:16 Showreel directly below the hero */}
       {slug === "ai-video-production" && (
         <section className="relative overflow-hidden border-y border-white/10 bg-graphite py-16 text-white">
-          <Container className="mb-6 text-center">
-            <Eyebrow light>Curved Visual Reel</Eyebrow>
+          <Container className="mb-4 text-center">
+            <Eyebrow light>Showreel</Eyebrow>
             <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:text-4xl">
               Cinematic AI visual reel
             </h2>
             <p className="mx-auto mt-2 max-w-xl text-sm text-white/70">
-              Interactive 3D cylinder loop of generative sequences, cinematic worlds, and high-impact style frames.
+              Drag, scroll, or click any 9:16 frame to explore our generative sequences and style frames.
             </p>
           </Container>
-          <div className="relative mx-auto h-[440px] w-full max-w-[1400px]">
-            <TiltedGridHero
-              images={AI_VIDEO_IMAGES}
-              speed={3.5}
-              tileHeight={28}
-              aspectRatio={16 / 9}
-              gap={6}
-              curve={75}
-              fade={14}
-            />
+          <div className="relative mx-auto h-[560px] w-full max-w-[1400px]">
+            <AiVideoShowreel items={AI_VIDEO_IMAGES} />
           </div>
         </section>
       )}

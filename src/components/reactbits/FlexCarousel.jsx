@@ -93,7 +93,7 @@ const BEND_PRESETS = {
   }
 };
 
-const FIT_ASPECT = { portrait: 0.75, square: 1, landscape: 4 / 3 };
+const FIT_ASPECT = { portrait: 0.75, square: 1, landscape: 4 / 3, '9:16': 9 / 16 };
 const TAPS = 12;
 const PIXEL_BUDGET = 4.5e6;
 const INTRO_DURATION = { rise: 2.1, bloom: 1.6, spin: 2.2, deal: 1.5, fade: 0.35 };

@@ -1069,3 +1069,30 @@ export function WavesBackdrop({ className = "" }: { className?: string }) {
     </div>
   );
 }
+
+/* ----------------------------------------------------------- AiVideoShowreel */
+
+export type AiVideoReelItem = {
+  src: string;
+  alt?: string;
+  title?: string;
+  subtitle?: string;
+};
+
+/** Interactive 9:16 liquid FlexCarousel reel for the AI Video Production showreel area. */
+export function AiVideoShowreel({ items }: { items: AiVideoReelItem[] }) {
+  return (
+    <FlexCarousel
+      items={items}
+      preset="liquid"
+      intro="rise"
+      fit="9:16"
+      cardHeight={0.6}
+      gap={14}
+      radius={14}
+      squeeze={0.2}
+      focusOnClick
+      captions
+    />
+  );
+}
