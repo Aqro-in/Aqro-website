@@ -183,8 +183,8 @@ export const portfolio: Record<ServiceSlug, PortfolioItem[]> = {
   ],
   "ai-video-production": [
     {
-      title: "AI Video Showcase 01",
-      client: "AQRO Studio",
+      title: "Tata Safari AI Ad",
+      client: "TATA",
       year: "2026",
       description: "Generative AI commercial and cinematic brand storytelling.",
       cover: "https://img.youtube.com/vi/MXMXieBWdlo/hqdefault.jpg",
@@ -192,8 +192,8 @@ export const portfolio: Record<ServiceSlug, PortfolioItem[]> = {
       url: "https://youtu.be/MXMXieBWdlo?si=1KkffuDREOyK7WrK",
     },
     {
-      title: "AI Video Showcase 02",
-      client: "AQRO Studio",
+      title: "NXTFACE AI Ad",
+      client: "NXTFACE",
       year: "2026",
       description: "AI-directed visual production and motion sequence.",
       cover: "https://img.youtube.com/vi/HRhE2Bu6O4s/hqdefault.jpg",
@@ -201,8 +201,8 @@ export const portfolio: Record<ServiceSlug, PortfolioItem[]> = {
       url: "https://youtu.be/HRhE2Bu6O4s",
     },
     {
-      title: "AI Video Showcase 03",
-      client: "AQRO Studio",
+      title: "Tata Sierra AI Ad",
+      client: "TATA",
       year: "2026",
       description: "AI brand film crafted for high-impact digital campaigns.",
       cover: "https://img.youtube.com/vi/8zqjhLhIlZU/hqdefault.jpg",
