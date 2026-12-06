@@ -881,7 +881,7 @@ export function AppMockup() {
 
           {/* OLED Glass Screen */}
           <div
-            className="relative aspect-[9/19.5] w-full overflow-hidden rounded-[42px] bg-black shadow-inner"
+            className="relative aspect-[9/19.5] w-full overflow-hidden rounded-[42px] bg-white shadow-inner"
             style={{ minHeight: "560px" }}
           >
             {/* Speaker Ear-piece slit */}
@@ -896,7 +896,7 @@ export function AppMockup() {
             {screens.map((src, i) => (
               <div
                 key={src + i}
-                className="absolute inset-0 transition-opacity duration-700 ease-in-out"
+                className="absolute inset-x-1 bottom-2 top-12 transition-opacity duration-700 ease-in-out"
                 style={{
                   opacity: i === current ? 1 : 0,
                   pointerEvents: i === current ? "auto" : "none",
@@ -906,7 +906,7 @@ export function AppMockup() {
                 <img
                   src={src}
                   alt={`AQRO App UI Screen ${i + 1}`}
-                  className="h-full w-full object-cover select-none"
+                  className="h-full w-full object-contain object-top select-none"
                   draggable={false}
                 />
               </div>
