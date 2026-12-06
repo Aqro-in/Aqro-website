@@ -5,7 +5,7 @@ import { Glyph } from "./Glyph";
 import { Reveal } from "./motion";
 import { Portfolio } from "./Portfolio";
 import { Button, Container, Eyebrow, H1, H2, Mark, TextLink } from "./ui";
-import { AiVideoShowreel, AppHoloMosaicBackdrop, AppMockup, CreativeCarousel, CreativeWall, PremiereTicket, SilkBackdrop, StarButton, WebFlexBackdrop } from "./fx";
+import { AiVideoShowreel, AppMockup, CreativeCarousel, CreativeWall, PremiereTicket, SilkBackdrop, StarButton, WebFlexBackdrop } from "./fx";
 
 const AI_VIDEO_IMAGES = Array.from({ length: 10 }, (_, i) => {
   const num = String(i + 1).padStart(2, "0");
@@ -33,7 +33,7 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
   const appDev = slug === "app-development";
   const ticket = slug === "ai-video-production";
   /** Heroes with an interactive full-bleed backdrop: let the pointer reach it through the copy. */
-  const backdrop = wall || flex || appDev;
+  const backdrop = wall || flex;
   return (
     <>
       {/* Hero */}
@@ -60,17 +60,6 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
               className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,#fff_0%,rgba(255,255,255,0.92)_55%,rgba(255,255,255,0.35)_100%)] lg:bg-[linear-gradient(90deg,#fff_0%,#fff_36%,rgba(255,255,255,0.7)_46%,transparent_62%)]"
             />
             <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white to-transparent" />
-          </>
-        )}
-        {appDev && (
-          <>
-            {/* Interactive HoloMosaic with Aqro brand colors */}
-            <AppHoloMosaicBackdrop />
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,#001A40_0%,rgba(0,26,64,0.85)_45%,rgba(0,74,173,0.35)_100%)] lg:bg-[linear-gradient(90deg,#001A40_0%,rgba(0,26,64,0.8)_36%,transparent_60%)]"
-            />
-            <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-navy to-transparent" />
           </>
         )}
         <Container
