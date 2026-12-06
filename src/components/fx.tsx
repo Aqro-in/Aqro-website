@@ -277,8 +277,8 @@ export function PremiereTicket() {
       <TearTicket
         torn={torn}
         onTear={() => setTorn(true)}
-        image="/placeholders/creative-01.svg"
-        imageAlt=""
+        image="/hero/aqro-productions-ticket.jpg"
+        imageAlt="AQRO Productions — vintage cinema camera on a sunlit hill"
         scrim
         imageRadius={10}
         orientation="horizontal"
