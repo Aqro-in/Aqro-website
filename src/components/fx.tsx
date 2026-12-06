@@ -869,10 +869,7 @@ export function AppMockup() {
           <div className="absolute -right-[5px] top-[168px] h-16 w-[3px] rounded-r-sm bg-[#3A3F45]" />
 
           {/* OLED Glass Screen */}
-          <div
-            className="relative aspect-[9/19.5] w-full overflow-hidden rounded-[42px] bg-[#121316] shadow-inner"
-            style={{ minHeight: "560px" }}
-          >
+          <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[42px] bg-[#121316] shadow-inner">
 
             {/* Screen Glass Reflection Sheen */}
             <div 
@@ -893,7 +890,7 @@ export function AppMockup() {
                 <img
                   src={src}
                   alt={`AQRO App UI Screen ${i + 1}`}
-                  className="h-full w-full object-cover object-center select-none"
+                  className="h-full w-full object-contain object-center select-none"
                   draggable={false}
                 />
               </div>
