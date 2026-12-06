@@ -824,27 +824,18 @@ export function AppHoloMosaicBackdrop({ className = "" }: { className?: string }
 
 /* ------------------------------------------------------------ AppMockup */
 
-const DEFAULT_APP_SCREENS = [
-  "/portfolio/app-development/app-screen-1.svg",
-  "/portfolio/app-development/app-screen-2.svg",
-  "/portfolio/app-development/app-screen-3.svg",
-  "/portfolio/app-development/app-screen-4.svg",
+const APP_MOCKUP_SCREENS = [
+  "/portfolio/app-development/ui-screen-1.png",
+  "/portfolio/app-development/ui-screen-2.jpg",
+  "/portfolio/app-development/ui-screen-3.jpg",
 ];
 
 /**
  * Interactive iPhone screen mockup displaying application UI in a smooth carousel.
- * Pulls uploaded UI screens from portfolio['app-development'] or defaults to AQRO app designs.
  */
 export function AppMockup() {
   const [current, setCurrent] = useState(0);
-
-  const screens = useMemo(() => {
-    const realScreens = portfolio["app-development"].flatMap((p) => [
-      p.cover,
-      ...(p.images ?? []),
-    ]);
-    return realScreens.length > 0 ? realScreens : DEFAULT_APP_SCREENS;
-  }, []);
+  const screens = APP_MOCKUP_SCREENS;
 
   useEffect(() => {
     if (screens.length <= 1) return;
