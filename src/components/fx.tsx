@@ -1071,6 +1071,7 @@ export function AiVideoShowreel({ items }: { items: AiVideoReelItem[] }) {
       squeeze={0.12}
       autoplay
       interval={2.5}
+      captureWheel={false}
       focusOnClick
       captions={false}
     />

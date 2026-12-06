@@ -1102,11 +1102,11 @@ const FlexCarousel = ({
         const dy = y - pointer.startY;
         const slop = pointer.touch ? 10 : 5;
         if (!pointer.dragging) {
-          if (pointer.touch && Math.abs(dy) > slop && Math.abs(dy) > Math.abs(dx)) {
+          if (pointer.touch && Math.abs(dy) > slop && Math.abs(dy) >= Math.abs(dx)) {
             pointer.down = false;
             return;
           }
-          if (Math.abs(dx) > slop) {
+          if (Math.abs(dx) > slop && (!pointer.touch || Math.abs(dx) > Math.abs(dy) * 1.5)) {
             pointer.dragging = true;
             pointer.startX = x;
             pointer.startPos = pos;
