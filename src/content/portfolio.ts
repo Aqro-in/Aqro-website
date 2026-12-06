@@ -182,7 +182,33 @@ export const portfolio: Record<ServiceSlug, PortfolioItem[]> = {
     },
   ],
   "ai-video-production": [
-    // AI commercials, brand films, product videos, microdramas…
+    {
+      title: "AI Video Showcase 01",
+      client: "AQRO Studio",
+      year: "2026",
+      description: "Generative AI commercial and cinematic brand storytelling.",
+      cover: "https://img.youtube.com/vi/MXMXieBWdlo/hqdefault.jpg",
+      video: "https://youtu.be/MXMXieBWdlo?si=1KkffuDREOyK7WrK",
+      url: "https://youtu.be/MXMXieBWdlo?si=1KkffuDREOyK7WrK",
+    },
+    {
+      title: "AI Video Showcase 02",
+      client: "AQRO Studio",
+      year: "2026",
+      description: "AI-directed visual production and motion sequence.",
+      cover: "https://img.youtube.com/vi/HRhE2Bu6O4s/hqdefault.jpg",
+      video: "https://youtu.be/HRhE2Bu6O4s",
+      url: "https://youtu.be/HRhE2Bu6O4s",
+    },
+    {
+      title: "AI Video Showcase 03",
+      client: "AQRO Studio",
+      year: "2026",
+      description: "AI brand film crafted for high-impact digital campaigns.",
+      cover: "https://img.youtube.com/vi/8zqjhLhIlZU/hqdefault.jpg",
+      video: "https://youtu.be/8zqjhLhIlZU?si=dtkaDzTwXIlHCudT",
+      url: "https://youtu.be/8zqjhLhIlZU?si=dtkaDzTwXIlHCudT",
+    },
   ],
   "app-development": [
     {

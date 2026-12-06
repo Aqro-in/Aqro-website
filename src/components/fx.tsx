@@ -277,7 +277,7 @@ export function PremiereTicket() {
       <TearTicket
         torn={torn}
         onTear={() => setTorn(true)}
-        image="/placeholders/creative-03.svg"
+        image="/placeholders/creative-01.svg"
         imageAlt=""
         scrim
         imageRadius={10}
@@ -295,7 +295,7 @@ export function PremiereTicket() {
         tiltReach={320}
         parallax={8}
         background="#F5F1E8"
-        stubBackground="#ED1C24"
+        stubBackground={BRAND.blue}
         color="#292929"
         borderColor="rgba(41,41,41,0.18)"
         recenter

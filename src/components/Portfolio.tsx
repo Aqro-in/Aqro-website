@@ -90,36 +90,48 @@ export function Portfolio({ service, filters = false, limit }: { service?: Servi
 function Card({ p, onOpen }: { p: Entry; onOpen: () => void }) {
   const svc = services.find((s) => s.slug === p.service)!;
   return (
-    <button type="button" onClick={onOpen} className="group block w-full text-left">
-      <div className="relative aspect-video overflow-hidden rounded-2xl bg-graphite/10">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={p.cover}
-          alt={p.title}
-          loading="lazy"
-          className="size-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-105"
-        />
-        {p.video && (
-          <span className="absolute inset-0 grid place-items-center">
-            <span className="grid size-16 place-items-center rounded-full bg-white/90 text-blue shadow-lg transition-transform duration-500 group-hover:scale-110">
-              <svg viewBox="0 0 20 20" className="ml-1 size-5" fill="currentColor" aria-hidden>
-                <path d="M5 3l12 7-12 7z" />
-              </svg>
+    <div className="group">
+      <button type="button" onClick={onOpen} className="block w-full text-left">
+        <div className="relative aspect-video overflow-hidden rounded-2xl bg-graphite/10">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={p.cover}
+            alt={p.title}
+            loading="lazy"
+            className="size-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-105"
+          />
+          {p.video && (
+            <span className="absolute inset-0 grid place-items-center">
+              <span className="grid size-16 place-items-center rounded-full bg-white/90 text-blue shadow-lg transition-transform duration-500 group-hover:scale-110">
+                <svg viewBox="0 0 20 20" className="ml-1 size-5" fill="currentColor" aria-hidden>
+                  <path d="M5 3l12 7-12 7z" />
+                </svg>
+              </span>
             </span>
-          </span>
-        )}
-        <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-graphite">{svc.workLabel}</span>
-      </div>
-      <div className="mt-4 flex items-start justify-between gap-4">
-        <div>
-          <h3 className="font-display text-lg font-semibold tracking-tight">{p.title}</h3>
-          <p className="text-sm text-graphite/70">{[svc.workLabel, p.client].filter(Boolean).join(" · ")}</p>
+          )}
+          <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-graphite">{svc.workLabel}</span>
         </div>
-        <span aria-hidden className="mt-1 text-graphite/50 transition-all duration-500 group-hover:translate-x-1 group-hover:text-red-ink">
-          →
-        </span>
-      </div>
-    </button>
+        <div className="mt-4 flex items-start justify-between gap-4">
+          <div>
+            <h3 className="font-display text-lg font-semibold tracking-tight">{p.title}</h3>
+            <p className="text-sm text-graphite/70">{[svc.workLabel, p.client].filter(Boolean).join(" · ")}</p>
+          </div>
+          <span aria-hidden className="mt-1 text-graphite/50 transition-all duration-500 group-hover:translate-x-1 group-hover:text-red-ink">
+            →
+          </span>
+        </div>
+      </button>
+      {p.url && (
+        <a
+          href={p.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-blue transition-colors hover:text-red-ink"
+        >
+          {p.video ? "Watch on YouTube" : "Visit link"} <span aria-hidden>↗</span>
+        </a>
+      )}
+    </div>
   );
 }
 

@@ -108,9 +108,6 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
             <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-navy to-transparent" />
           </>
         )}
-        {ticket && (
-          <div aria-hidden className="pointer-events-none absolute -right-40 top-1/3 size-[620px] rounded-full bg-red/25 blur-[140px]" />
-        )}
         <Container
           className={`grid items-center gap-12 pb-20 pt-32 md:pt-40 lg:grid-cols-12 ${
             backdrop ? "pointer-events-none relative min-h-[92svh] [&_a]:pointer-events-auto" : "relative"
