@@ -7,13 +7,14 @@ import { Portfolio } from "./Portfolio";
 import { Button, Container, Eyebrow, H1, H2, Mark, TextLink } from "./ui";
 import { AiVideoShowreel, AppHoloMosaicBackdrop, AppMockup, CreativeCarousel, CreativeWall, PremiereTicket, SilkBackdrop, StarButton, WebFlexBackdrop } from "./fx";
 
-const AI_VIDEO_IMAGES = [
-  {
-    src: "/portfolio/ai-video-production/reel-01.mp4",
-    alt: "AQRO AI Video Production Showreel Clip 01",
-    title: "AI Reel 01",
-  },
-];
+const AI_VIDEO_IMAGES = Array.from({ length: 10 }, (_, i) => {
+  const num = String(i + 1).padStart(2, "0");
+  return {
+    src: `/portfolio/ai-video-production/reel-${num}.mp4`,
+    alt: `AQRO AI Video Production Showreel Clip ${num}`,
+    title: `AI Reel ${num}`,
+  };
+});
 
 const THEME = {
   ivory: { bg: "bg-ivory", text: "text-graphite", sub: "text-graphite/75", accent: "text-blue", glyph: "text-blue", disc: "bg-white", light: false, btn2: "outline" as const },
