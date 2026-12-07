@@ -236,20 +236,26 @@ export function ParallaxImage({
 
 /* --------------------------------------------------------- FlexCarousel */
 
+const WEB_HERO_ITEMS = [
+  { src: "/portfolio/web-development/web-01-inspireai.jpg", alt: "InspireAI — Where Creativity Meets AI", title: "InspireAI" },
+  { src: "/portfolio/web-development/web-02-terragrip.jpg", alt: "TerraGrip — Stronger Grip for Bigger Journeys", title: "TerraGrip" },
+  { src: "/portfolio/web-development/web-03-mindly.jpg", alt: "Mindly — Find Peace in Every Moment", title: "Mindly" },
+  { src: "/portfolio/web-development/web-04-railroad.jpg", alt: "Railroad.ai — Focus in a Constantly Distracted World", title: "Railroad.ai" },
+];
+
 /** Web development hero backdrop: a row of website work bending through invisible glass. */
 export function WebFlexBackdrop() {
   const items = useMemo(() => {
     const real = portfolio["web-development"].map((p) => ({ src: p.cover, alt: p.title, title: p.title }));
-    const samples = PLACEHOLDERS.map((src, i) => ({ src, alt: `Sample project ${i + 1}`, title: `Sample ${i + 1}` }));
-    return real.length >= 6 ? real : [...real, ...samples];
+    return real.length > 0 ? [...real, ...WEB_HERO_ITEMS] : WEB_HERO_ITEMS;
   }, []);
   return (
     <FlexCarousel
       items={items}
       preset="liquid"
       intro="rise"
-      fit="portrait"
-      cardHeight={0.48}
+      fit="1.55:1"
+      cardHeight={0.44}
       gap={14}
       radius={14}
       squeeze={0.2}
